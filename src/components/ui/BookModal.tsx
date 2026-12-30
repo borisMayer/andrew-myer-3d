@@ -210,7 +210,7 @@ export default function BookModal({ book, onClose }: Props) {
             {/* Buttons */}
             <div style={{ display:'flex', gap:'0.75rem', flexWrap:'wrap', marginTop:'auto' }}>
               {/* Primary: Buy with Mercado Pago */}
-              <button
+              {!book.amazonOnly && <button
                 onClick={() => setShowBuy(true)}
                 style={{
                   display:'inline-flex', alignItems:'center', gap:'8px',
@@ -224,7 +224,7 @@ export default function BookModal({ book, onClose }: Props) {
                 onMouseLeave={e => { e.currentTarget.style.background='rgba(180,155,90,0.18)'; }}>
                 <svg width="16" height="16" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#009ee3"/><text x="24" y="30" textAnchor="middle" fontSize="18" fill="white" fontWeight="bold">MP</text></svg>
                 {t('books.buy')}
-              </button>
+              </button>}
 
               {/* Secondary: Amazon */}
               <a href={book.amazonUrl} target="_blank" rel="noopener noreferrer"

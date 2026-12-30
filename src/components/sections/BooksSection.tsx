@@ -130,21 +130,21 @@ function BookCard({ book, index, onSelect, onOpenLiveBook, onOpenBuyModal }: {
       {!book.comingSoon && (
         <div style={{ display:'flex', gap:'0.5rem', flexWrap:'wrap', marginTop:'auto' }}>
           {/* Comprar directo MP */}
-          <button
+          {!book.amazonOnly && <button
             onClick={e => { e.stopPropagation(); onOpenBuyModal(book); }}
             style={{ display:'inline-flex', alignItems:'center', gap:'4px', padding:'0.45rem 0.85rem', background:'rgba(180,155,90,0.13)', border:'1px solid rgba(180,155,90,0.45)', color:'rgba(200,175,80,0.92)', borderRadius:'2px', fontFamily:'var(--font-mono)', fontSize:'8.5px', letterSpacing:'0.1em', textTransform:'uppercase', cursor:'pointer', transition:'all 0.25s' }}
             onMouseEnter={e => { e.currentTarget.style.background='rgba(180,155,90,0.24)'; e.currentTarget.style.borderColor='rgba(180,155,90,0.7)'; }}
             onMouseLeave={e => { e.currentTarget.style.background='rgba(180,155,90,0.13)'; e.currentTarget.style.borderColor='rgba(180,155,90,0.45)'; }}>
             {t('books.buyDirect')}
-          </button>
+          </button>}
 
           {/* Amazon */}
           <a href={book.amazonUrl} target="_blank" rel="noopener noreferrer"
             onClick={e => e.stopPropagation()}
-            style={{ display:'inline-flex', alignItems:'center', gap:'4px', padding:'0.45rem 0.85rem', background:'transparent', border:'1px solid rgba(255,255,255,0.07)', color:'rgba(140,135,125,0.55)', borderRadius:'2px', textDecoration:'none', fontFamily:'var(--font-mono)', fontSize:'8.5px', letterSpacing:'0.1em', textTransform:'uppercase', transition:'all 0.25s' }}
+            style={{ display:'inline-flex', alignItems:'center', gap:'4px', padding:'0.45rem 0.85rem', background: book.amazonOnly ? 'rgba(180,155,90,0.13)' : 'transparent', border: book.amazonOnly ? '1px solid rgba(180,155,90,0.45)' : '1px solid rgba(255,255,255,0.07)', color: book.amazonOnly ? 'rgba(200,175,80,0.92)' : 'rgba(140,135,125,0.55)', borderRadius:'2px', textDecoration:'none', fontFamily:'var(--font-mono)', fontSize:'8.5px', letterSpacing:'0.1em', textTransform:'uppercase', transition:'all 0.25s' }}
             onMouseEnter={e => { e.currentTarget.style.borderColor='rgba(180,155,90,0.35)'; e.currentTarget.style.color='rgba(175,150,70,0.75)'; }}
-            onMouseLeave={e => { e.currentTarget.style.borderColor='rgba(255,255,255,0.07)'; e.currentTarget.style.color='rgba(140,135,125,0.55)'; }}>
-            <span>↗</span> Amazon
+            onMouseLeave={e => { e.currentTarget.style.borderColor=book.amazonOnly ? 'rgba(180,155,90,0.45)' : 'rgba(255,255,255,0.07)'; e.currentTarget.style.color=book.amazonOnly ? 'rgba(200,175,80,0.92)' : 'rgba(140,135,125,0.55)'; }}>
+            <span>↗</span> {book.amazonOnly ? t('books.amazon') : 'Amazon'}
           </a>
 
           {/* Libro Vivo button */}

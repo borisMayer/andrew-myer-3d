@@ -18,6 +18,7 @@ export interface Book {
   categoryEn:   string;
   hasLiveBook?: boolean;  // shows "Libro Vivo" button
   comingSoon?:  boolean;
+  amazonOnly?:  boolean;  // sold only on Amazon: hides the direct (Mercado Pago) purchase
 }
 
 export const BOOKS: Book[] = [
@@ -36,6 +37,21 @@ export const BOOKS: Book[] = [
     hasLiveBook: true,
     description: 'Crónica de una odisea espiritual que comenzó en una Unidad de Cuidados Intensivos durante la pandemia de COVID-19. El autor relata su travesía a través de las dimensiones de las tinieblas y la gloria celestial mientras su cuerpo permanecía en coma.',
     descriptionEn: 'Chronicle of a spiritual odyssey that began in an Intensive Care Unit during the COVID-19 pandemic. The author recounts his journey through the dimensions of darkness and celestial glory while his body remained in a coma.',
+  },
+  {
+    id: 'between-two-worlds-vol1-en',
+    titleEs:  'Between Two Worlds, Vol. I',
+    titleEn:  'Between Two Worlds, Vol. I',
+    subtitle: 'The Power of the Kaddish and the Roar of the Lion',
+    series:   'Navigating the Ocean of the Infinite',
+    coverColor: '#0a1226', spineColor: '#060b18', glowColor: '#3a5a8a',
+    coverImage: '/covers/between-two-worlds.jpg',
+    amazonUrl: 'https://www.amazon.com/dp/B0HY923QKQ',
+    amazonOnly: true,
+    categoryEs: 'Edición en inglés · Testimonio',
+    categoryEn: 'English edition · Testimony',
+    description: 'Edición en inglés de «Entre Dos Mundos». El autor relata lo que vivió su alma mientras su cuerpo permanecía en coma en una Unidad de Cuidados Intensivos, durante la pandemia de COVID-19: el paso por las tinieblas, la gloria celestial y el poder liberador del Kadish.',
+    descriptionEn: 'The English edition of “Entre Dos Mundos”. The author recounts what his soul lived through while his body lay in a coma in an Intensive Care Unit during the COVID-19 pandemic: the passage through darkness, the glory of heaven and the liberating power of the Kaddish.',
   },
   {
     id: 'el-renacido',
